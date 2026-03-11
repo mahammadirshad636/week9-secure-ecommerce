@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: week9-secure-ecommerce
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ecommerce_shared}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:google-client-secret}
+            scope: openid,profile,email
+          github:
+            client-id: ${GITHUB_CLIENT_ID:github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:github-client-secret}
+            scope: user:email
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZg==}
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+  rate-limiting:
+    login:
+      limit: 5
+      duration: 300
+    api:
+      limit: 100
+      duration: 60
+  password:
+    min-length: 8
+    require-uppercase: true
+    require-lowercase: true
+    require-digits: true
+    require-special-chars: true
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - https://localhost:3000
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.ecommerce: INFO
+
+app:
+  startup-report:
+    enabled: true
